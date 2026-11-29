@@ -4,7 +4,7 @@ Web demostrativa para una tienda de moda local en Granada. Catálogo filtrable, 
 
 **Ver web en vivo:** https://demo-tienda-ropa.pages.dev
 
-![Captura de Mirador](assets/captura.png)
+![Captura de Mirador](assets/poster.png)
 
 > Proyecto demostrativo. La marca, los productos, los precios y los datos de contacto son ficticios.
 
