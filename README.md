@@ -2,7 +2,7 @@
 
 Web demostrativa para una tienda de moda local en Granada. Catálogo filtrable, carrito y pedido por WhatsApp, sin tienda online ni backend: pensada para negocios que aún no tienen web.
 
-**Ver web en vivo:** https://TU-PROYECTO.pages.dev
+**Ver web en vivo:** https://demo-tienda-ropa.pages.dev
 
 ![Captura de Mirador](assets/captura.png)
 
