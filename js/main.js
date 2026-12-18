@@ -1,18 +1,19 @@
 const WHATSAPP = "34600000000"; // cambia por el número real
 
 const PRODUCTS = [
-  { id: 1, n: "Camiseta", c: "Camisetas", p: 24, s: "tee", bg: "#0A0A0A", fg: "#FFFFFF", img: "assets/products/img_1.webp", tag: "Nuevo" },
-  { id: 2, n: "Vestido",      c: "Vestidos",   p: 59, s: "dress",  bg: "#FF8FA3", fg: "#0A0A0A", img: "assets/products/img_2.webp" },
-  { id: 3, n: "Chaqueta ", c: "Abrigos",    p: 89, s: "jacket", bg: "#E6E6E6", fg: "#0A0A0A", img: "assets/products/img_3.webp" },
-  { id: 4, n: "Pantalón",    c: "Pantalones", p: 49, s: "pants",  bg: "#3A3A3A", fg: "#FFFFFF", img: "assets/products/img_4.webp" },
-  { id: 5, n: "Conjunto",   c: "Conjuntos",  p: 36, s: "tee",    bg: "#F5EFE6", fg: "#0A0A0A", img: "assets/products/img_5.webp", tag: "Nuevo" },
-  { id: 6, n: "Jersey punto",       c: "Jerseys",   p: 24, s: "Jerseys",  bg: "#0A0A0A", fg: "#FFFFFF", img: "assets/products/img_6.webp" },
-  { id: 7, n: "Cazadora croped",     c: "Cazadoras",    p: 95, s: "Cazadoras", bg: "#FF8FA3", fg: "#0A0A0A", img: "assets/products/img_7.webp" },
-  { id: 8, n: "Chaqueta Manga volúmen ",     c: "Chaquetas", p: 54, s: "Chaquetas",  bg: "#BDBDBD", fg: "#0A0A0A", img: "assets/products/img_8.webp", tag: "Últimas tallas" }
+  { id: 1, n: "Camiseta Alameda",    c: "Camisetas",  p: 24, s: "tee",    bg: "#E8DDD0", fg: "#8A5A47", colors: ["#D3BBA3", "#6E6B45", "#111111"], tag: "Nuevo" },
+  { id: 2, n: "Vestido Carmen",      c: "Vestidos",   p: 59, s: "dress",  bg: "#D9CCBE", fg: "#4B2A22", colors: ["#7A2E2E", "#D3BBA3", "#111111"] },
+  { id: 3, n: "Chaqueta Sacromonte", c: "Abrigos",    p: 89, s: "jacket", bg: "#1B1B1B", fg: "#E8DDD0", colors: ["#111111", "#8A5A47"] },
+  { id: 4, n: "Pantalón Realejo",    c: "Pantalones", p: 49, s: "pants",  bg: "#EFE9E1", fg: "#2B2B2B", colors: ["#2B2B2B", "#D3BBA3", "#F0E8DD"] },
+  { id: 5, n: "Camiseta Albaicín",   c: "Camisetas",  p: 26, s: "tee",    bg: "#A9705E", fg: "#F7F4F0", colors: ["#A9705E", "#111111"], tag: "Nuevo" },
+  { id: 6, n: "Vestido Genil",       c: "Vestidos",   p: 64, s: "dress",  bg: "#141414", fg: "#E8DDD0", colors: ["#111111", "#7A2E2E", "#D3BBA3"] },
+  { id: 7, n: "Cazadora Elvira",     c: "Abrigos",    p: 95, s: "jacket", bg: "#E8DDD0", fg: "#7A4030", colors: ["#D3BBA3", "#111111"] },
+  { id: 8, n: "Pantalón Zaidín",     c: "Pantalones", p: 54, s: "pants",  bg: "#D9CCBE", fg: "#111111", colors: ["#111111", "#D3BBA3"], tag: "Últimas tallas" }
 ];
 
 const $ = s => document.querySelector(s);
 const cart = {};
+const favs = new Set();
 let cat = "Todo";
 const cats = ["Todo", ...new Set(PRODUCTS.map(p => p.c))];
 const eur = n => n.toLocaleString("es-ES") + " €";
@@ -31,13 +32,15 @@ function renderGrid() {
       <article class="item">
         <div class="img" style="background:${p.bg};color:${p.fg}">
           ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
-          ${p.img
-  ? `<img src="${p.img}" alt="${p.n}" loading="lazy" width="800" height="1000">`
-  : `<svg aria-hidden="true"><use href="#${p.s}"/></svg>`}
+          <button class="heart" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Guardar ${p.n} en favoritos"><svg class="ico"><use href="#i-heart"/></svg></button>
+          <svg aria-hidden="true"><use href="#${p.s}"/></svg>
         </div>
-        <h3>${p.n}</h3>
-        <div class="meta"><span>${p.c}</span><span class="price">${eur(p.p)}</span></div>
-        <button class="add" data-id="${p.id}">Añadir al carrito</button>
+        <div class="body">
+          <h3>${p.n}</h3>
+          <p class="price">${eur(p.p)}</p>
+          <div class="swatches" aria-hidden="true">${p.colors.map(c => `<span class="sw" style="background:${c}"></span>`).join("")}</div>
+          <button class="add" data-id="${p.id}"><span>Añadir</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
       </article>`)
     .join("");
 }
@@ -86,12 +89,20 @@ $("#chips").addEventListener("click", e => {
 });
 
 $("#grid").addEventListener("click", e => {
+  const h = e.target.closest("[data-fav]");
+  if (h) {
+    const id = +h.dataset.fav;
+    favs.has(id) ? favs.delete(id) : favs.add(id);
+    h.setAttribute("aria-pressed", favs.has(id));
+    return;
+  }
   const b = e.target.closest("[data-id]");
   if (!b) return;
   cart[b.dataset.id] = (cart[b.dataset.id] || 0) + 1;
   renderCart();
-  b.textContent = "Añadido";
-  setTimeout(() => (b.textContent = "Añadir al carrito"), 1100);
+  const label = b.querySelector("span");
+  label.textContent = "Añadido";
+  setTimeout(() => (label.textContent = "Añadir"), 1100);
 });
 
 $("#lines").addEventListener("click", e => {

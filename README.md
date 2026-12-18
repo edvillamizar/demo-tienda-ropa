@@ -2,15 +2,15 @@
 
 Web demostrativa para una tienda de moda local en Granada. Catálogo filtrable, carrito y pedido por WhatsApp, sin tienda online ni backend: pensada para negocios que aún no tienen web.
 
-**Ver web en vivo:** https://demo-tienda-ropa.pages.dev
+**Ver web en vivo:** https://TU-PROYECTO.pages.dev
 
-![Captura de Mirador](assets/poster.png)
+![Captura de Mirador](assets/captura.png)
 
 > Proyecto demostrativo. La marca, los productos, los precios y los datos de contacto son ficticios.
 
 ## Funcionalidades
 
-- Hero con vídeo de fondo opcional, con imagen de reserva si no carga.
+- Hero con imagen de fondo a pantalla completa.
 - Catálogo de productos con filtro por categoría.
 - Carrito con cantidades y total.
 - Pedido por WhatsApp: genera el mensaje con las prendas y el total.
@@ -36,15 +36,14 @@ tienda-ropa/
 ├── js/
 │   └── main.js
 └── assets/
-    ├── hero.mp4
-    └── hero-poster.jpg
+    └── hero.webp
 ```
 
 ## Ejecutar en local
 
 1. Clona el repositorio:
    ```bash
-   git clone https://github.com/edvillamizar/demo-tienda-ropa.git
+   git clone https://github.com/edvillamizar/NOMBRE-DEL-REPO.git
    ```
 2. Abre la carpeta en VS Code.
 3. Inicia la web con la extensión **Live Server** (clic derecho en `index.html`, "Open with Live Server").

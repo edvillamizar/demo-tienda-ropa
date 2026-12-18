@@ -4,87 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mirador · Moda en Granada</title>
-<meta name="description" content="Mirador: tienda de moda en Granada. Prendas de diario con corte actual, pedido por WhatsApp y recogida en tienda.">
+<meta name="description" content="Mirador: tienda de moda en Granada. Prendas atemporales, pedido por WhatsApp y recogida en tienda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Siluetas de prendas -->
   <symbol id="tee" viewBox="0 0 100 100"><path fill="currentColor" d="M30 8 L42 4 Q50 14 58 4 L70 8 L96 28 L84 42 L76 36 L76 96 L24 96 L24 36 L16 42 L4 28 Z"/></symbol>
   <symbol id="dress" viewBox="0 0 100 100"><path fill="currentColor" d="M36 4 L44 4 Q50 12 56 4 L64 4 L62 32 L80 96 L20 96 L38 32 Z"/></symbol>
   <symbol id="jacket" viewBox="0 0 100 100"><path fill="currentColor" d="M32 6 L50 16 L68 6 L96 28 L88 94 L72 94 L72 54 L62 98 L38 98 L28 54 L28 94 L12 94 L4 28 Z"/></symbol>
   <symbol id="pants" viewBox="0 0 100 100"><path fill="currentColor" d="M26 4 L74 4 L82 96 L58 96 L50 40 L42 96 L18 96 Z"/></symbol>
+  <!-- Iconos de línea -->
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 7a2.2 2.2 0 1 1 2.2 2.2c-1.2.4-2.2 1-2.2 2.3V13M12 13 3.5 18.6c-.8.5-.4 1.4.5 1.4h16c.9 0 1.3-.9.5-1.4L12 13Z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19l8-8"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9.5h4.2L21 13v3h-8"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="16.5" cy="17.5" r="1.7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9v11H3V9Zm6 11v-6h6v6"/></symbol>
 </svg>
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top">Mirador</a>
-    <nav aria-label="Principal"><a href="#tienda">Tienda</a><a href="#coleccion">Colección</a><a href="#visita">Visítanos</a></nav>
-    <button class="cartbtn" id="openCart" aria-label="Abrir carrito">Carrito<b id="count">0</b></button>
+    <a class="logo" href="#top"><span>Mirador</span><small>Moda · Granada</small></a>
+    <nav aria-label="Principal"><a href="#tienda">Novedades</a><a href="#coleccion">Colección</a><a href="#visita">Visítanos</a></nav>
+    <button class="cartbtn" id="openCart" aria-label="Abrir carrito"><svg class="ico"><use href="#i-bag"/></svg><b id="count">0</b></button>
   </div>
 </header>
 
 <main>
-  <!-- 1. Hero con vídeo de fondo -->
+  <!-- 1. Hero con imagen de fondo -->
   <section class="hero" id="top">
-    <video
-      class="hero-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      poster="assets/poster.webp"
-      aria-hidden="true"
-    >
-      <source src="assets/hero.mp4" type="video/mp4" />
-      Tu navegador no admite la reproducción de vídeo HTML5.
-    </video>
-    <div class="hero-tint" aria-hidden="true"></div>
+    <img class="hero-img" src="assets/hero.webp" alt="" width="1920" height="1080" fetchpriority="high">
+    <div class="hero-tint"></div>
     <div class="wrap hero-inner">
       <div>
-        <h1>Ropa para salir a <span>la calle.</span></h1>
-        <p>Prendas de diario con corte actual, hechas para durar. Elige online, recoge en Granada o recíbelo en 48 h.</p>
-        <a class="btn" href="#tienda">Ver novedades</a><a class="btn ghost" href="#visita">Cómo llegar</a>
+        <p class="eyebrow">Nueva colección</p>
+        <h1 class="display">Viste<br>tu<br><span>momento.</span></h1>
+        <div class="orn" aria-hidden="true"><span>✦</span></div>
+        <p class="tagline">Prendas atemporales.<br>Hechas para ti.</p>
+        <a class="btn" href="#tienda">Ver la selección <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <ul class="perks">
+          <li><svg class="ico"><use href="#i-hanger"/></svg><strong>Estilos seleccionados</strong><span>Looks elegidos a mano</span></li>
+          <li><svg class="ico"><use href="#i-leaf"/></svg><strong>Calidad premium</strong><span>Tejidos que duran</span></li>
+          <li><svg class="ico"><use href="#i-truck"/></svg><strong>Envío en 48 h</strong><span>Granada y provincia</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
- <!-- 2. Novedades (blanco) -->
-  <section class="sec white" id="tienda">
+  <!-- 2. La selección -->
+  <section class="sec paper" id="tienda">
     <div class="wrap">
       <div class="head">
-        <h2>Novedades</h2>
+        <p class="eyebrow">La selección</p>
+        <h2 class="display">Elegidas. Con estilo. Tuyas.</h2>
         <div class="chips" role="group" aria-label="Filtrar por categoría" id="chips"></div>
       </div>
       <div class="grid" id="grid"></div>
     </div>
   </section>
 
-  <!-- 3. Colección (crema) -->
-  <section class="sec cream" id="coleccion">
-    <div class="wrap statement">
-      <h2>Menos prendas, mejor elegidas.</h2>
-      <p>Cada temporada elegimos pocas piezas, con tejidos que aguantan el lavado y cortes que combinan entre sí. Armarios más pequeños, mejor resueltos.</p>
+  <!-- 3. Banner oscuro -->
+  <section class="banner" id="coleccion">
+    <div class="wrap banner-in">
+      <div class="banner-content">
+        <h2 class="display">Tu estilo.<br>Tu <span>historia.</span></h2>
+        <div class="orn" aria-hidden="true"><span>✦</span></div>
+        <p>Ropa que se mueve contigo.<br>Confianza que se queda contigo.</p>
+        <a class="btn terra" href="#tienda">Explorar colección <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="banner-img-container">
+        <img src="assets/banner-historia.webp" alt="Mujer con vestido de espalda abierta en Granada" class="banner-img" loading="lazy">
+      </div>
+    </div>
+  </section>
+  
+  <!-- 4. Franja de ventajas -->
+  <section class="trust">
+    <div class="wrap trust-in">
+      <div><svg class="ico"><use href="#i-chat"/></svg><p><strong>Pide por WhatsApp</strong><span>Confirmamos talla y stock</span></p></div>
+      <div><svg class="ico"><use href="#i-refresh"/></svg><p><strong>Cambios fáciles</strong><span>30 días para cambiar</span></p></div>
+      <div><svg class="ico"><use href="#i-truck"/></svg><p><strong>Envío gratis</strong><span>Desde 60 €</span></p></div>
+      <div><svg class="ico"><use href="#i-store"/></svg><p><strong>Pruébatelo en tienda</strong><span>Reserva online</span></p></div>
     </div>
   </section>
 
-  <!-- 4. Ventajas (blanco) -->
-  <section class="sec white">
-    <div class="wrap info">
-      <div><h3>Envío en 48 h</h3><p>En Granada y provincia. Gratis desde 60 €.</p></div>
-      <div><h3>Cambios en 30 días</h3><p>Si no te queda bien, lo cambiamos sin preguntas.</p></div>
-      <div><h3>Pide por WhatsApp</h3><p>Te confirmamos talla y stock en minutos.</p></div>
-      <div><h3>Pruébatelo en tienda</h3><p>Reserva online y pruébalo antes de pagar.</p></div>
-    </div>
-  </section>
-
-  <!-- 5. Visita (crema) -->
+  <!-- 5. Visita -->
   <section class="sec cream" id="visita">
     <div class="wrap visit">
-      <h2>Pásate por la tienda.</h2>
+      <div>
+        <p class="eyebrow">Visítanos</p>
+        <h2 class="display">Pásate por la tienda.</h2>
+      </div>
       <dl>
         <dt>Dirección</dt><dd>Calle Ejemplo, 12. Granada</dd>
         <dt>Horario</dt><dd>Lun a sáb, 10:00 a 14:00 y 17:00 a 20:30</dd>
@@ -95,14 +112,13 @@
   </section>
 </main>
 
-<!-- Footer (negro) -->
 <footer>
   <div class="wrap"><span>© 2026 Mirador. Web demostrativa.</span><span>Datos y productos ficticios.</span></div>
 </footer>
 
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
-  <h2>Tu pedido <button class="x" id="closeCart" aria-label="Cerrar carrito">×</button></h2>
+  <h2 class="display">Tu pedido <button class="x" id="closeCart" aria-label="Cerrar carrito">×</button></h2>
   <ul id="lines"></ul>
   <div class="total"><span>Total</span><span id="total">0 €</span></div>
   <a class="btn" id="send" href="#">Enviar pedido por WhatsApp</a>
