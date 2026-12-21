@@ -78,9 +78,10 @@ nav a:hover{color:var(--terra)}
 .item .img{aspect-ratio:4/5;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:3px 3px 0 0}
 .item .img svg{width:50%;height:50%;transition:transform .35s}
 .item:hover .img svg{transform:scale(1.05)}
+.item .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.item:hover .img img{transform:scale(1.04)}
+.tag{z-index:1}
 .tag{position:absolute;top:14px;left:14px;background:var(--white);color:var(--black);font:500 .66rem var(--body);letter-spacing:.12em;text-transform:uppercase;padding:4px 10px}
-.heart{position:absolute;top:10px;right:10px;background:none;border:0;padding:6px;cursor:pointer;color:inherit}
-.heart[aria-pressed="true"] .ico{fill:var(--terra);stroke:var(--terra)}
 .item .body{padding:16px 16px 0}
 .item h3{font:400 .82rem var(--body);letter-spacing:.14em;text-transform:uppercase}
 .price{margin-top:6px;font:400 1.05rem var(--body)}

@@ -8,16 +8,16 @@ const PRODUCTS = [
   { id: 5, n: "Camiseta Albaicín",   c: "Camisetas",  p: 26, s: "tee",    bg: "#A9705E", fg: "#F7F4F0", colors: ["#A9705E", "#111111"], tag: "Nuevo" },
   { id: 6, n: "Vestido Genil",       c: "Vestidos",   p: 64, s: "dress",  bg: "#141414", fg: "#E8DDD0", colors: ["#111111", "#7A2E2E", "#D3BBA3"] },
   { id: 7, n: "Cazadora Elvira",     c: "Abrigos",    p: 95, s: "jacket", bg: "#E8DDD0", fg: "#7A4030", colors: ["#D3BBA3", "#111111"] },
-  { id: 8, n: "Pantalón Zaidín",     c: "Pantalones", p: 54, s: "pants",  bg: "#D9CCBE", fg: "#111111", colors: ["#111111", "#D3BBA3"], tag: "Últimas tallas" }
+  { id: 8, n: "Pantalón Zaidín",     c: "Pantalones", p: 54, s: "pants",  bg: "#D9CCBE", fg: "#111111", colors: ["#111111", "#D3BBA3"], }
 ];
 
 const $ = s => document.querySelector(s);
 const cart = {};
-const favs = new Set();
 let cat = "Todo";
 const cats = ["Todo", ...new Set(PRODUCTS.map(p => p.c))];
 const eur = n => n.toLocaleString("es-ES") + " €";
 const find = id => PRODUCTS.find(p => p.id == id);
+const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 function renderChips() {
   $("#chips").innerHTML = cats
@@ -30,10 +30,9 @@ function renderGrid() {
     .filter(p => cat === "Todo" || p.c === cat)
     .map(p => `
       <article class="item">
-        <div class="img" style="background:${p.bg};color:${p.fg}">
+        <div class="img photo" style="background:${p.bg};color:${p.fg}">
           ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
-          <button class="heart" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Guardar ${p.n} en favoritos"><svg class="ico"><use href="#i-heart"/></svg></button>
-          <svg aria-hidden="true"><use href="#${p.s}"/></svg>
+          <img src="${p.img || `assets/products/${slug(p.n)}.webp`}" alt="${p.n}" data-s="${p.s}" width="800" height="1000" loading="lazy" decoding="async">
         </div>
         <div class="body">
           <h3>${p.n}</h3>
@@ -88,14 +87,15 @@ $("#chips").addEventListener("click", e => {
   renderGrid();
 });
 
+// Si falta la foto de una prenda, se muestra la silueta
+$("#grid").addEventListener("error", e => {
+  const img = e.target;
+  if (img.tagName !== "IMG") return;
+  img.parentElement.classList.remove("photo");
+  img.outerHTML = `<svg aria-hidden="true"><use href="#${img.dataset.s}"/></svg>`;
+}, true);
+
 $("#grid").addEventListener("click", e => {
-  const h = e.target.closest("[data-fav]");
-  if (h) {
-    const id = +h.dataset.fav;
-    favs.has(id) ? favs.delete(id) : favs.add(id);
-    h.setAttribute("aria-pressed", favs.has(id));
-    return;
-  }
   const b = e.target.closest("[data-id]");
   if (!b) return;
   cart[b.dataset.id] = (cart[b.dataset.id] || 0) + 1;
